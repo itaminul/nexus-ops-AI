@@ -1,5 +1,5 @@
 [project]
-name = "enterprise-rag-platform"
+name = "nexus-ops-ai"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -21,6 +21,7 @@ dependencies = [
     "passlib[bcrypt]>=1.9.6",
     "pydantic-settings>=2.16.4",
     "pyjwt>=2.15.1",
+    "python-jose[cryptography]>=3.5.0",
     "python-multipart>=0.0.34",
     "redis>=8.2.0",
     "sqlalchemy[asyncio]>=2.1.10",
@@ -28,8 +29,12 @@ dependencies = [
 ]
 
 [project.scripts]
-enterprise-rag-platform = "enterprise_rag_platform:main"
+enterprise-rag-platform = "nexus-ops-ai:main"
 
 [build-system]
 requires = ["uv_build>=0.13.12,<0.14.0"]
 build-backend = "uv_build"
+
+[tool.uv]
+package = false
+
