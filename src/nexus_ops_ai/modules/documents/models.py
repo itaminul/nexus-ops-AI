@@ -2,7 +2,7 @@ import uuid
 from datetime import datetime, timezone
 from sqlalchemy import Column, String, DateTime, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from src.core.database import Base
+from nexus_ops_ai.core.database import Base
 
 class Document(Base):
     __tablename__ = "documents"
