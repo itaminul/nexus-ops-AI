@@ -20,6 +20,7 @@ dependencies = [
     "langgraph>=1.3.2",
     "passlib[bcrypt]>=1.9.6",
     "pydantic-settings>=2.16.4",
+    "pydantic[email]>=2.14.4",
     "pyjwt>=2.15.1",
     "python-jose[cryptography]>=3.5.0",
     "python-multipart>=0.0.34",
@@ -29,12 +30,13 @@ dependencies = [
 ]
 
 [project.scripts]
-enterprise-rag-platform = "nexus-ops-ai:main"
+nexus-ops-ai = "nexus_ops_ai.main:main"
 
 [build-system]
 requires = ["uv_build>=0.13.12,<0.14.0"]
 build-backend = "uv_build"
 
 [tool.uv]
-package = false
+package = true
+
 

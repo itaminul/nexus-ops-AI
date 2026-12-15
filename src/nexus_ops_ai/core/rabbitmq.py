@@ -2,8 +2,7 @@ import json
 from typing import Any
 import aio_pika
 from aio_pika.abc import AbstractRobustConnection, AbstractRobustChannel
-
-from src.core.config import settings
+from nexus_ops_ai.core.config import settings
 
 
 class RabbitMQManager:

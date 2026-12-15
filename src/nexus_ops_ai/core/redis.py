@@ -2,7 +2,7 @@ import json
 from typing import Any
 import redis.asyncio as aioredis
 
-from src.core.config import settings
+from nexus_ops_ai.core.config import settings
 
 redis_client = aioredis.from_url(
     settings.REDIS_URL,

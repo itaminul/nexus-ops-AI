@@ -3,18 +3,11 @@ import json
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
-
-from src.core.config import settings
-from src.core.database import engine
-from src.core.rabbitmq import rabbitmq_manager
-from src.core.redis import redis_client
-
-# Import your modular routers (uncomment as you create each module)
-# from src.modules.auth.router import router as auth_router
-# from src.modules.tenants.router import router as tenants_router
-# from src.modules.documents.router import router as documents_router
-# from src.modules.rag.router import router as rag_router
-# from src.modules.inventory.router import router as inventory_router
+from nexus_ops_ai.core.config import settings
+from nexus_ops_ai.core.database import engine
+from nexus_ops_ai.core.rabbitmq import rabbitmq_manager
+from nexus_ops_ai.core.redis import redis_client
+from nexus_ops_ai.modules.auth.router import router as auth_router
 
 
 class ConnectionManager:
@@ -94,6 +87,8 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+
+app.include_router(auth_router, prefix=f"{settings.API_V1_PREFIX}/auth", tags=["Auth"])
 # CORS Middleware (adjust origins for your frontend in production)
 app.add_middleware(
     CORSMiddleware,
@@ -132,11 +127,3 @@ async def websocket_endpoint(websocket: WebSocket, tenant_id: str, user_id: str)
                 await websocket.send_text(json.dumps({"event": "pong"}))
     except WebSocketDisconnect:
         ws_manager.disconnect(user_key, websocket)
-
-
-# Register Module Routers
-# app.include_router(auth_router, prefix=f"{settings.API_V1_PREFIX}/auth", tags=["Auth"])
-# app.include_router(tenants_router, prefix=f"{settings.API_V1_PREFIX}/tenants", tags=["Tenants"])
-# app.include_router(documents_router, prefix=f"{settings.API_V1_PREFIX}/documents", tags=["Documents"])
-# app.include_router(rag_router, prefix=f"{settings.API_V1_PREFIX}/rag", tags=["RAG Chat"])
-# app.include_router(inventory_router, prefix=f"{settings.API_V1_PREFIX}/inventory", tags=["Inventory"])
